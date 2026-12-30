@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+회원가입
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="sec-signup">
+        <!-- 에밋문법 https://inpa.tistory.com/entry/HTML-%F0%9F%8E%A8-Emmet-%EB%AC%B8%EB%B2%95-%EC%A0%95%EB%A6%AC -->
+        <div class="container">
+            <h1>회원가입</h1>
+            <form method="POST" action="/users/signup/">
+                     n{% csrf_token %}
+                <!-- 
+                이메일
+                비밀번호
+                비밀번호 확인
+                닉네임
+                아이디     
+                -->
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" name='email' class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    <div id="emailHelp" class="form-text">We’ll never share your email with anyone else.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <input type="password" name='password1' class="form-control" id="exampleInputPassword1">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword2" class="form-label">Password Confirm</label>
+                    <input type="password" name='password2' class="form-control" id="exampleInputPassword2">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputNickname1" class="form-label">Nickname</label>
+                    <input type="text" name='nickname' class="form-control" id="exampleInputNickname1">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputUsername1" class="form-label">Username</label>
+                    <input type="text" name='username' class="form-control" id="exampleInputUsername1">
+                </div>
+                <p>People who use our service may have uploaded your contact information to Instagram.</p>
+                <p>You may receive SMS from us and can opt-out any time.</p>
+                <button type="submit" class="btn-solid theme-primary">Submit</button>
+                <button type="button" class="btn-solid theme-primary">I already have an account</button>
+            </form>
+            
+        </div>
+    </section>
+</main>
+{% endblock %}

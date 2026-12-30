@@ -1,0 +1,182 @@
+:root {
+            --meta-blue: #0064E0;
+            --meta-blue-hover: #0056C4;
+            --meta-gray-btn: #F1F2F4;
+            --meta-gray-btn-hover: #E4E6E9;
+            --meta-border: #CBD2D9;
+            --meta-text: #1C2B33;
+            --meta-muted: #65676B;
+            --juha-red: #E60023;
+        }
+
+        body {
+            font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: var(--meta-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 메인 컨테이너 */
+        .signup-container {
+            width: 100%;
+            max-width: 560px;
+            flex-grow: 1;
+            padding: 1.5rem 1.5rem 2.5rem;
+        }
+
+        /* 뒤로가기 버튼 */
+        .back-btn {
+            background: transparent;
+            border: none;
+            padding: 4px 8px 4px 0;
+            color: var(--meta-text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .back-btn:hover {
+            opacity: 0.7;
+        }
+
+        /* juha 브랜드 로고 (핀터레스트 느낌의 붉은 계열) */
+        .juha-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .juha-logo-text {
+            font-family: "Pacifico", cursive;
+            font-size: 1.35rem;
+            color: var(--juha-red);
+            line-height: 1;
+        }
+
+        /* 입력창 스타일 */
+        .meta-input {
+            height: 54px;
+            border: 1px solid var(--meta-border);
+            border-radius: 16px;
+            font-size: 15px;
+            color: var(--meta-text);
+            padding: 0 16px;
+            transition: border-color 0.15s ease-in-out;
+        }
+
+        .meta-input::placeholder {
+            color: var(--meta-muted);
+        }
+
+        .meta-input:focus {
+            border-color: var(--meta-text);
+            box-shadow: none;
+            outline: none;
+        }
+
+        .meta-input-password {
+            padding-right: 72px;
+        }
+
+        /* 비밀번호 표시/숨기기 버튼 */
+        .toggle-pw-btn {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--meta-text);
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .toggle-pw-btn:hover {
+            opacity: 0.6;
+        }
+
+        /* 링크 스타일 */
+        .meta-link {
+            color: var(--meta-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .meta-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 알약형 버튼 */
+        .btn-meta-primary {
+            height: 46px;
+            background-color: var(--meta-blue);
+            border: none;
+            border-radius: 9999px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .btn-meta-primary:hover {
+            background-color: var(--meta-blue-hover);
+            color: #ffffff;
+        }
+
+        .btn-meta-secondary {
+            height: 46px;
+            background-color: var(--meta-gray-btn);
+            border: none;
+            border-radius: 9999px;
+            color: var(--meta-text);
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .btn-meta-secondary:hover {
+            background-color: var(--meta-gray-btn-hover);
+            color: var(--meta-text);
+        }
+
+        /* 푸터 */
+        .meta-footer {
+            width: 100%;
+            max-width: 1024px;
+            padding: 1rem 1rem 2.5rem;
+            text-align: center;
+            font-size: 13px;
+            color: var(--meta-muted);
+        }
+
+        .meta-footer a {
+            color: var(--meta-muted);
+            text-decoration: none;
+        }
+
+        .meta-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .meta-lang-select {
+            background: transparent;
+            border: none;
+            color: var(--meta-muted);
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* 커스텀 모달 스타일 */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            overflow: hidden;
+        }

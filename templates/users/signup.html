@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+
+{% block title %} 가입하기 • Imstagram {% endblock %}
+
+{% block head %}
+<!-- Google Fonts: Noto Sans KR & Pacifico (Pinterest-style script for juha logo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- 메인 컨테이너 -->
+<main class="signup-container d-flex flex-column">
+    <!-- 뒤로가기 버튼 -->
+    <div class="mb-3">
+        <button type="button" class="back-btn" onclick="showMessage('이전 페이지', '이전 화면으로 돌아갑니다.')" aria-label="뒤로가기">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- juha 로고 (핀터레스트 스타일 붉은 계열 J 아이콘) -->
+    <div class="juha-brand">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="juha 아이콘">
+            <circle cx="18" cy="18" r="18" fill="#E60023"/>
+            <path d="M22.2 10.5C22.2 10.5 21.8 17.8 20.6 21.8C19.6 25.1 17.2 26.8 14.2 26.5C11.9 26.3 10.6 24.8 11.1 23.1C11.5 21.7 13.0 21.0 14.1 21.5C14.7 21.8 14.9 22.5 14.6 23.1C14.4 23.6 13.9 23.8 13.7 24.1C13.6 24.3 13.8 24.7 14.5 24.7C16.1 24.7 17.3 23.4 17.9 21.0C18.8 17.6 19.3 10.5 19.3 10.5H22.2Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="juha-logo-text">juha</span>
+    </div>
+
+    <!-- 헤더 타이틀 -->
+    <h1 class="fs-4 fw-bold mb-2" style="letter-spacing: -0.02em;">
+        Imstagram에서 새로운 계정으로 시작하기
+    </h1>
+    <p class="mb-4" style="font-size: 15px; line-height: 1.45;">
+       Imstagram 등 여러 서비스에 쉽고 안전하게 액세스할 수 있습니다.
+    </p>
+
+    <!-- 회원가입 폼 -->
+    <form id="signupForm" class="d-flex flex-column gap-3" novalidate>
+
+        <!-- 1. 이메일 주소 -->
+        <div>
+            <label for="email" class="form-label fw-semibold mb-2" style="font-size: 15px;">
+                휴대폰 번호 또는 이메일 주소
+            </label>
+            <input type="email" id="email" name="email" class="form-control meta-input" placeholder="휴대폰 번호 또는 이메일 주소" required>
+            <p class="mt-2 mb-0" style="font-size: 14px; line-height: 1.45;">
+                저희가 회원님에게 보내는 알림을 수신할 수 있습니다.
+                <a href="#" onclick="event.preventDefault(); showMessage('연락처 정보 안내', '계정 보안 및 알림 발송을 위해 연락처 정보를 사용합니다.')" class="meta-link">
+                    회원님의 연락처 정보가 필요한 이유를 알아보세요
+                </a>
+            </p>
+        </div>
+
+        <!-- 2. 비밀번호 -->
+        <div>
+            <label for="password" class="form-label fw-semibold mb-2" style="font-size: 15px;">
+                비밀번호
+            </label>
+            <div class="position-relative">
+                <input type="password" id="password" name="password" class="form-control meta-input meta-input-password" placeholder="비밀번호" required minlength="6">
+                <button type="button" id="togglePassword" class="toggle-pw-btn d-none">
+                    표시
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. 비밀번호 확인 -->
+        <div>
+            <label for="passwordConfirm" class="form-label fw-semibold mb-2" style="font-size: 15px;">
+                비밀번호 확인
+            </label>
+            <div class="position-relative">
+                <input type="password" id="passwordConfirm" name="passwordConfirm" class="form-control meta-input meta-input-password" placeholder="비밀번호 확인" required minlength="6">
+                <button type="button" id="togglePasswordConfirm" class="toggle-pw-btn d-none">
+                    표시
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. 닉네임 (성명) -->
+        <div>
+            <label for="nickname" class="form-label fw-semibold mb-2" style="font-size: 15px;">
+                닉네임
+            </label>
+            <input type="text" id="nickname" name="nickname" class="form-control meta-input" placeholder="닉네임 (성명)" required>
+        </div>
+
+        <!-- 5. 유저네임 (사용자 이름) -->
+        <div>
+            <label for="username" class="form-label fw-semibold mb-2" style="font-size: 15px;">
+                사용자 이름
+            </label>
+            <input type="text" id="username" name="username" class="form-control meta-input" placeholder="사용자 이름" required>
+        </div>
+
+        <!-- 안내 문구 -->
+        <div class="mt-1" style="font-size: 14px; line-height: 1.45;">
+            <p class="mb-2">
+                저희 서비스를 이용하는 사람이 회원님의 연락처 정보를 Imstagram에 업로드했을 수도 있습니다.
+                <a href="#" onclick="event.preventDefault(); showMessage('더 알아보기', '연락처 업로드 정책 안내입니다.')" class="meta-link">더 알아보기</a>.
+            </p>
+            <p class="mb-0">
+                회원님은 저희가 보내는 SMS를 받을 수 있으며 언제든지 이를 수신 거부할 수 있습니다.
+                <a href="#" onclick="event.preventDefault(); showMessage('더 알아보기', 'SMS 수신 및 거부 안내입니다.')" class="meta-link">더 알아보기</a>
+            </p>
+        </div>
+
+        <!-- 에러 메시지 영역 -->
+        <div id="errorMessage" class="alert alert-danger d-none py-2 px-3 rounded-3 mb-0" style="font-size: 14px;" role="alert"></div>
+
+        <!-- 버튼 영역 -->
+        <div class="d-grid gap-2 mt-2">
+            <button type="submit" id="submitBtn" class="btn btn-meta-primary">
+                제출
+            </button>
+            <button type="button" onclick="showMessage('이동', '로그인 페이지로 이동합니다.')" class="btn btn-meta-secondary">
+                이미 계정이 있습니다
+            </button>
+        </div>
+    </form>
+</main>
+<!-- Bootstrap 모달 (alert 대체) -->
+<div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 320px;">
+        <div class="modal-content text-center shadow">
+            <div class="modal-body p-4">
+                <h5 id="modalTitle" class="fw-bold mb-2" style="font-size: 17px; color: var(--meta-text);">알림</h5>
+                <p id="modalContent" class="mb-0" style="font-size: 14px; color: var(--meta-muted); white-space: pre-line; line-height: 1.5;"></p>
+            </div>
+            <div class="border-top">
+                <button type="button" class="btn w-100 py-3 fw-semibold" style="color: var(--meta-blue); font-size: 15px;" data-bs-dismiss="modal">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block static %}
+<script src="{% static 'js/signup.js' %}"
+{% endblock %}

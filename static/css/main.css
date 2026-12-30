@@ -1,0 +1,79 @@
+/* index.html */
+
+.sec_feeds{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*
+CSS 가장 어려운 건 레이아웃
+- 원하는 위치에 배치하는게 제일 어려워
+
+<정렬>
+- text-align : 단순 텍스트(block요소 안에서의) 정렬
+- margin : auto  
+    => block요소 중에서 가로 사이즈(width)가 확정된 요소의 정렬
+    => 내용 사이즈는 고정적으로 하고 여백만 조율하고 싶을때 사용
+    => ex) container 직접만들때 등
+
+- ⭐ display:flex 
+    => div박스에 대한 정렬할때는 얘를 강추
+    => 특히 세로 정렬할때는 그냥 이거 쓰세요.
+
+    => 방향 flex-direction : row(가로방향) / column(세로방향)
+    => justify-content: 수평정렬(direction과 같은방향)
+    => align-items: 수직정렬(direction과 반대방향)
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .sec_feeds .label img{
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+    object-fit: cover;
+} */
+
+/* signup.html */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
